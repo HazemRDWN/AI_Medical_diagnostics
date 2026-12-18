@@ -9,7 +9,7 @@ def bfs(problem):
     startState = problem.initialState()
 
     # Each frontier entry such as state, list of tests so far, cost so far
-    opened = deque([startState, [], 0])
+    opened = deque([(startState, [], 0)])
 
     seen = {startState}
 
