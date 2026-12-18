@@ -19,6 +19,8 @@ pip install pandas numpy matplotlib
 
 ## How to run
 
+### Phase I
+
 From the project folder:
 
 ```
@@ -35,6 +37,16 @@ This will:
 
 Running times change slightly from run to run; all other numbers are always the same.
 
+### Phase II
+
+```
+python phase2Plots.py
+```
+
+Runs Greedy, A*, Hill Climbing, Simulated Annealing and the Genetic Algorithm
+(the local searches with seeds 0–9) next to the Phase I algorithms, prints a results table,
+and saves `figures/convergence.png` and `figures/summary.png`.
+
 ## Project structure
 
 ```
@@ -43,6 +55,7 @@ AI_Medical_diagnostics/
 ├── main.py
 ├── problem.py
 ├── visualization.py
+├── phase2Plots.py
 ├── data/
 │   ├── tests.csv
 │   └── disease_results.csv
@@ -50,6 +63,14 @@ AI_Medical_diagnostics/
 │   ├── bfs.py
 │   ├── dfs.py
 │   ├── ucs.py
-│   └── ids.py
+│   ├── ids.py
+│   ├── informed_search.py
+│   ├── localSearch.py
+│   └── geneticAlgorithm.py
 └── figures/
+    ├── comparison.png
+    ├── explored_states.png
+    ├── convergence.png
+    └── summary.png
 ```
+
