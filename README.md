@@ -1,9 +1,9 @@
-# AI-Based Medical Diagnostics (Phase I)
+# AI-Based Medical Diagnostics 
 
 CSAI 301 – Artificial Intelligence, Zewail City
 
 A patient has one of 8 possible diseases, and we don't know which. There are 12 medical tests; each test result rules out some diseases, some tests need another test first, and every test has a cost. We model this as a search problem and solve it with four uninformed search algorithms written from scratch: **BFS, DFS, UCS and IDS**. The goal is a sequence of tests that leaves exactly one disease, and the algorithms are compared on the solutions they find and the work they do.
-
+In Phase II we add informed search (**Greedy** and **A\***) and local search (**Hill Climbing**, **Simulated Annealing** and a **Genetic Algorithm**). The local searches encode a solution as a 12-bit string (1 = do the test) and use fixed seeds so results are reproducible.
 No search libraries are used. Pandas, NumPy, Matplotlib and NetworkX are used only for data, tables and plots.
 
 ## Requirements
