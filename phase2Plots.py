@@ -10,6 +10,7 @@ from algorithms.ucs import ucs
 from algorithms.informed_search import greedy, astar
 from algorithms.localSearch import hillClimbing, simulatedAnnealing, runSeeded
 from algorithms.geneticAlgorithm import geneticAlgorithm
+from algorithms.minimax import minimax, alphaBeta
 
 patientCases = ["Common Cold", "Bronchitis", "Asthma", "Allergies", "COVID-19"]
 
@@ -91,8 +92,17 @@ def plotSummary():
     figure.savefig("figures/summary.png")
     plt.close(figure)
 
+# Minimax and alpha-beta
+def printMinimax():
+    problem = DiagnosticProblem("Bronchitis")
+    print("\nMinimax (worst case over all patients):")
+    for name, algorithm in [("Minimax", minimax), ("Alpha-beta", alphaBeta)]:
+        result = algorithm(problem)
+        print(f"{name:12} worst-case cost = {result['worstCaseCost']}   first test = {result['firstTest']}"
+              f"   nodes visited = {result['nodesVisited']}   time = {result['runningTime']:.2f} s")
 
 if __name__ == "__main__":
     plotConvergence(DiagnosticProblem("Bronchitis"))
     plotSummary()
     print("\nSaved figures/convergence.png and figures/summary.png")
+    printMinimax()
